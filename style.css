@@ -1,0 +1,538 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+:root {
+    --blue: #38bdf8;
+    --blue-dark: #0284c7;
+    --green: #22c55e;
+    --green-dark: #15803d;
+    --yellow: #facc15;
+    --orange: #f97316;
+    --red: #ef4444;
+    --dark: #0f172a;
+    --panel: rgba(15, 23, 42, 0.92);
+    --white: #ffffff;
+}
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+body {
+    font-family: 'Press Start 2P', monospace;
+    background:
+        radial-gradient(circle at top, #1e3a8a, #020617 75%);
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.game-wrapper {
+    position: relative;
+    width: min(100vw, 480px);
+    height: min(100vh, 850px);
+    overflow: hidden;
+    background: #38bdf8;
+    box-shadow:
+        0 0 0 2px rgba(255,255,255,0.08),
+        0 25px 80px rgba(0,0,0,0.55);
+}
+
+canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+/* =========================
+   HUD
+========================= */
+
+.hud {
+    position: absolute;
+    top: 18px;
+    left: 18px;
+    right: 18px;
+
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+
+    pointer-events: none;
+    z-index: 10;
+}
+
+.score-box,
+.high-score-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    text-shadow:
+        3px 3px 0 rgba(0,0,0,0.35);
+
+    min-width: 90px;
+}
+
+.score-label {
+    font-size: 9px;
+    margin-bottom: 7px;
+    opacity: 0.9;
+}
+
+#score,
+#highScore {
+    font-size: 24px;
+}
+
+.icon-button {
+    pointer-events: auto;
+
+    width: 44px;
+    height: 44px;
+
+    border: 0;
+    border-radius: 12px;
+
+    background: rgba(15,23,42,0.65);
+    color: white;
+
+    font-family: inherit;
+    font-size: 15px;
+
+    cursor: pointer;
+
+    backdrop-filter: blur(8px);
+
+    transition:
+        transform 0.15s,
+        background 0.15s;
+}
+
+.icon-button:hover {
+    background: rgba(15,23,42,0.85);
+    transform: scale(1.05);
+}
+
+.icon-button:active {
+    transform: scale(0.92);
+}
+
+/* =========================
+   Screens
+========================= */
+
+.screen {
+    position: absolute;
+    inset: 0;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    z-index: 20;
+
+    background:
+        linear-gradient(
+            to bottom,
+            rgba(2,6,23,0.05),
+            rgba(2,6,23,0.42)
+        );
+
+    text-align: center;
+
+    padding: 30px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* =========================
+   Logo
+========================= */
+
+.logo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    margin-bottom: 12px;
+}
+
+.logo-bird {
+    font-size: 76px;
+
+    filter:
+        drop-shadow(5px 7px 0 rgba(0,0,0,0.25));
+
+    animation:
+        logoFloat 1.6s ease-in-out infinite;
+}
+
+@keyframes logoFloat {
+    0%, 100% {
+        transform: translateY(0) rotate(-3deg);
+    }
+
+    50% {
+        transform: translateY(-12px) rotate(3deg);
+    }
+}
+
+.logo h1 {
+    font-size: clamp(28px, 8vw, 42px);
+    line-height: 1.15;
+
+    color: white;
+
+    text-shadow:
+        4px 4px 0 #1e293b,
+        7px 7px 0 rgba(0,0,0,0.15);
+}
+
+.logo h1 span {
+    color: #fde047;
+}
+
+.subtitle {
+    font-size: 10px;
+    letter-spacing: 4px;
+
+    color: #e0f2fe;
+
+    margin-bottom: 35px;
+}
+
+/* =========================
+   Buttons
+========================= */
+
+button {
+    font-family: inherit;
+}
+
+.main-button {
+    border: none;
+
+    min-width: 230px;
+
+    padding: 18px 25px;
+
+    border-radius: 14px;
+
+    background:
+        linear-gradient(
+            180deg,
+            #facc15,
+            #f59e0b
+        );
+
+    color: #422006;
+
+    font-size: 13px;
+
+    box-shadow:
+        0 7px 0 #b45309,
+        0 14px 30px rgba(0,0,0,0.25);
+
+    cursor: pointer;
+
+    transition:
+        transform 0.12s,
+        box-shadow 0.12s;
+}
+
+.main-button:hover {
+    transform: translateY(-2px);
+}
+
+.main-button:active {
+    transform: translateY(5px);
+
+    box-shadow:
+        0 2px 0 #b45309,
+        0 6px 15px rgba(0,0,0,0.25);
+}
+
+.secondary-button {
+    min-width: 230px;
+
+    margin-top: 16px;
+
+    padding: 14px;
+
+    border: 2px solid rgba(255,255,255,0.35);
+    border-radius: 12px;
+
+    background: rgba(15,23,42,0.45);
+
+    color: white;
+
+    font-size: 10px;
+
+    cursor: pointer;
+
+    transition:
+        background 0.15s,
+        transform 0.15s;
+}
+
+.secondary-button:hover {
+    background: rgba(15,23,42,0.7);
+    transform: translateY(-2px);
+}
+
+.controls {
+    display: flex;
+    gap: 8px;
+
+    margin-top: 25px;
+
+    font-size: 7px;
+
+    color: rgba(255,255,255,0.85);
+}
+
+.best-display {
+    margin-top: 28px;
+
+    font-size: 8px;
+
+    color: rgba(255,255,255,0.8);
+}
+
+.best-display strong {
+    color: #fde047;
+}
+
+/* =========================
+   Countdown
+========================= */
+
+#countdownScreen {
+    background: rgba(2,6,23,0.15);
+}
+
+#countdown {
+    font-size: 85px;
+
+    color: white;
+
+    text-shadow:
+        7px 7px 0 rgba(0,0,0,0.3);
+
+    animation: countdownPop 0.8s ease;
+}
+
+#countdownScreen p {
+    margin-top: 20px;
+
+    font-size: 10px;
+}
+
+@keyframes countdownPop {
+    0% {
+        transform: scale(1.5);
+        opacity: 0;
+    }
+
+    60% {
+        transform: scale(0.9);
+        opacity: 1;
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* =========================
+   Panels
+========================= */
+
+.panel {
+    width: min(100%, 360px);
+
+    padding: 30px 24px;
+
+    border-radius: 24px;
+
+    background: var(--panel);
+
+    border: 1px solid rgba(255,255,255,0.1);
+
+    box-shadow:
+        0 25px 70px rgba(0,0,0,0.35),
+        inset 0 1px 0 rgba(255,255,255,0.08);
+
+    backdrop-filter: blur(15px);
+}
+
+.panel h2 {
+    font-size: 24px;
+    margin-bottom: 28px;
+}
+
+.game-over-title {
+    font-size: 23px;
+
+    color: #f87171;
+
+    text-shadow:
+        3px 3px 0 rgba(127,29,29,0.8);
+
+    margin-bottom: 12px;
+}
+
+.new-record {
+    color: #fde047;
+
+    font-size: 9px;
+
+    margin-bottom: 20px;
+
+    animation:
+        recordPulse 0.8s infinite alternate;
+}
+
+@keyframes recordPulse {
+    from {
+        transform: scale(1);
+    }
+
+    to {
+        transform: scale(1.08);
+    }
+}
+
+/* =========================
+   Results
+========================= */
+
+.result-card {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 8px;
+
+    padding: 16px;
+
+    margin: 20px 0 25px;
+
+    border-radius: 15px;
+
+    background: rgba(255,255,255,0.06);
+}
+
+.result-card div {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.result-card span {
+    font-size: 7px;
+    opacity: 0.6;
+}
+
+.result-card strong {
+    font-size: 15px;
+    color: #fde047;
+}
+
+.game-info {
+    position: absolute;
+
+    bottom: 10px;
+    left: 0;
+    right: 0;
+
+    display: flex;
+    justify-content: center;
+
+    gap: 8px;
+
+    z-index: 15;
+
+    pointer-events: none;
+
+    font-size: 6px;
+
+    color: rgba(255,255,255,0.45);
+}
+
+/* =========================
+   Responsive
+========================= */
+
+@media (max-width: 500px) {
+    .game-wrapper {
+        width: 100vw;
+        height: 100vh;
+
+        box-shadow: none;
+    }
+
+    .hud {
+        top: 12px;
+        left: 12px;
+        right: 12px;
+    }
+
+    #score,
+    #highScore {
+        font-size: 20px;
+    }
+
+    .logo-bird {
+        font-size: 64px;
+    }
+
+    .logo h1 {
+        font-size: 32px;
+    }
+
+    .panel {
+        border-radius: 20px;
+    }
+}
+
+@media (max-height: 650px) {
+    .logo-bird {
+        font-size: 48px;
+    }
+
+    .logo h1 {
+        font-size: 26px;
+    }
+
+    .subtitle {
+        margin-bottom: 20px;
+    }
+
+    .best-display {
+        margin-top: 18px;
+    }
+}
+
+/* Prevent selection */
+canvas,
+button,
+.screen {
+    user-select: none;
+}
