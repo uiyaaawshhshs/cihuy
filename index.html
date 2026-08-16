@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+    <meta name="description"
+          content="Flappy Bird Pro - HTML5 Canvas Game">
+    <meta name="theme-color" content="#0f172a">
+
+    <title>Flappy Bird Pro</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <main class="game-wrapper">
+
+        <canvas id="gameCanvas"></canvas>
+
+        <!-- HUD -->
+        <div id="hud" class="hud hidden">
+            <div class="score-box">
+                <span class="score-label">SCORE</span>
+                <span id="score">0</span>
+            </div>
+
+            <div class="high-score-box">
+                <span class="score-label">BEST</span>
+                <span id="highScore">0</span>
+            </div>
+
+            <button id="pauseButton" class="icon-button" aria-label="Pause">
+                ❚❚
+            </button>
+        </div>
+
+        <!-- Start Screen -->
+        <section id="startScreen" class="screen">
+            <div class="logo">
+                <div class="logo-bird">🐦</div>
+                <h1>FLAPPY<br><span>BIRD</span></h1>
+            </div>
+
+            <p class="subtitle">PRO EDITION</p>
+
+            <button id="startButton" class="main-button">
+                ▶ PLAY
+            </button>
+
+            <div class="controls">
+                <span>SPACE</span>
+                <span>•</span>
+                <span>CLICK</span>
+                <span>•</span>
+                <span>TAP</span>
+            </div>
+
+            <div class="best-display">
+                Best Score: <strong id="startBest">0</strong>
+            </div>
+        </section>
+
+        <!-- Countdown -->
+        <section id="countdownScreen" class="screen hidden">
+            <div id="countdown">3</div>
+            <p>GET READY!</p>
+        </section>
+
+        <!-- Pause -->
+        <section id="pauseScreen" class="screen hidden">
+            <div class="panel">
+                <h2>PAUSED</h2>
+
+                <button id="resumeButton" class="main-button">
+                    ▶ RESUME
+                </button>
+
+                <button id="restartPauseButton" class="secondary-button">
+                    ↻ RESTART
+                </button>
+            </div>
+        </section>
+
+        <!-- Game Over -->
+        <section id="gameOverScreen" class="screen hidden">
+            <div class="panel game-over-panel">
+
+                <div class="game-over-title">
+                    GAME OVER
+                </div>
+
+                <div id="newRecord" class="new-record hidden">
+                    ★ NEW RECORD ★
+                </div>
+
+                <div class="result-card">
+                    <div>
+                        <span>SCORE</span>
+                        <strong id="finalScore">0</strong>
+                    </div>
+
+                    <div>
+                        <span>BEST</span>
+                        <strong id="finalBest">0</strong>
+                    </div>
+
+                    <div>
+                        <span>MEDAL</span>
+                        <strong id="medal">—</strong>
+                    </div>
+                </div>
+
+                <button id="restartButton" class="main-button">
+                    ↻ PLAY AGAIN
+                </button>
+
+                <button id="menuButton" class="secondary-button">
+                    MENU
+                </button>
+            </div>
+        </section>
+
+        <!-- Bottom info -->
+        <div class="game-info">
+            <span>FLAPPY BIRD PRO</span>
+            <span>•</span>
+            <span id="version">v1.0</span>
+        </div>
+
+    </main>
+
+    <script src="game.js"></script>
+</body>
+</html>
